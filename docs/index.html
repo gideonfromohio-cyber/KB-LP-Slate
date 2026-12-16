@@ -72,7 +72,7 @@ textarea{resize:none;height:62px;line-height:1.35}
 .status.err{color:var(--red)}
 .preview{padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100vh;overflow:auto}
 .pv-meta{font-size:13px;color:var(--muted);text-transform:uppercase;font-weight:700}
-#cv{max-width:100%;max-height:calc(100vh - 80px);height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:4px;background:#222}
+#cv{letter-spacing:0;max-width:100%;max-height:calc(100vh - 80px);height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:4px;background:#222}
 #saveov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px;z-index:10}
 #saveov[hidden]{display:none}
 .sv-box{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:min(96vw,1100px);max-height:94vh}
@@ -288,6 +288,7 @@ function render(canvas, games, scale) {
   canvas.width = Math.round(L.W * scale); canvas.height = Math.round(L.H * scale);
   const ctx = canvas.getContext("2d");
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
   ctx.imageSmoothingQuality = "high";
 
   const g = ctx.createLinearGradient(0, 0, 0, L.H); g.addColorStop(0, "#383637"); g.addColorStop(1, BOX);
@@ -349,6 +350,7 @@ function buildEditor() {
   add.onclick = () => { state.games.push(blank()); commit(true); gamesEl.querySelector(".game:last-of-type select")?.focus(); };
   gamesEl.appendChild(add);
 }
+const fullBoxes = new WeakSet();   // blurbs that hit the limit; cleared when text is deleted
 // Keep as much of a typed/pasted insertion as still fits in 2 lines; drop the rest.
 function clampText(oldV, newV) {
   let p = 0; while (p < oldV.length && p < newV.length && oldV[p] === newV[p]) p++;
@@ -392,11 +394,17 @@ gamesEl.addEventListener("input", e => {
   const g = state.games[+el.dataset.i], k = e.target.dataset.k; if (!k) return;
   let v = e.target.value;
   if (k === "score" && v !== "") { v = String(Math.max(0, Math.min(100, Math.round(+v)))); }
-  if (k === "text" && overForTyping(v) && v.length >= g.text.length) {
-    const r = clampText(g.text, v);
-    e.target.value = v = r.text;
-    e.target.setSelectionRange(r.caret, r.caret);
-    pulse(el);
+  if (k === "text") {
+    const grew = v.length > g.text.length;
+    if (!grew) fullBoxes.delete(g);                        // deleting frees the box again
+    else if (fullBoxes.has(g) && v.startsWith(g.text)) {    // box already full: ignore more typing at the end
+      e.target.value = v = g.text; pulse(el);
+    } else if (overForTyping(v)) {
+      const r = clampText(g.text, v);
+      e.target.value = v = r.text;
+      e.target.setSelectionRange(r.caret, r.caret);
+      fullBoxes.add(g); pulse(el);
+    }
   }
   g[k] = v;
   if (k === "text") updateFit(el, g);
