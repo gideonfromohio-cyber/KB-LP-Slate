@@ -24,22 +24,28 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .ed-head p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .auto{display:flex;gap:8px;margin-top:12px}
 .auto[hidden]{display:none}
-.auto input{background:#141314;border:1.5px solid var(--line);border-radius:8px;padding:7px 8px;color-scheme:dark;flex:1}
-.auto .btn{color:var(--text);border-color:var(--red)}
-.auto-note{font-size:12px;color:var(--muted);margin-top:6px;min-height:1em}
+.auto input{background:#141314;border:1.5px solid var(--line);border-radius:0;padding:7px 8px;color-scheme:dark;flex:1}
+.auto .btn{color:#fff;font-size:15px;padding:8px 16px}
+.auto-note{font-size:13px;color:#f5c542;margin-top:8px;min-height:1em}
 .games{flex:1;overflow:auto;padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px}
-.game{background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.game{background:var(--panel2);border:1.5px solid var(--line);border-radius:0;padding:10px 12px 12px;display:grid;grid-template-columns:1fr auto;gap:8px}
 .game.bad{border-color:var(--red)}
 .g-top{grid-column:1/-1;display:flex;align-items:center;gap:8px}
 .g-num{font-weight:700;font-size:18px;width:26px;color:var(--red)}
-.g-teams{flex:1;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
-.g-teams .vs{font-weight:700;font-size:13px;color:var(--muted);background:none;border:0;cursor:pointer;padding:4px;border-radius:6px}
+.g-teams{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;min-width:0}
+.pick{display:flex;align-items:center;gap:6px;min-width:0}
+.pick select{min-width:0}
+.pick .logo{width:32px;height:32px;flex:none;display:grid;place-items:center}
+.pick .logo img{max-width:32px;max-height:32px}
+.pick .logo:empty{border:1.5px dashed var(--line);border-radius:0;width:28px;height:28px}
+.g-teams .vs{font-weight:700;font-size:13px;color:var(--muted);background:none;border:0;cursor:pointer;padding:4px;border-radius:0}
 .g-teams .vs:hover{background:var(--line);color:var(--text)}
-select,input[type=number],textarea{background:#141314;border:1.5px solid var(--line);border-radius:8px;padding:7px 8px;width:100%;outline:none}
+select{appearance:none;-webkit-appearance:none;padding-right:26px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%239a9698%27/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important}
+select,input[type=number],textarea{background:#141314;border:1.5px solid var(--line);border-radius:0;padding:7px 8px;width:100%;outline:none}
 select:focus,input:focus,textarea:focus{border-color:var(--red)}
 input[type=number]{width:64px;text-align:center;font-weight:700;font-size:18px;padding:5px 4px}
 .g-tools{display:flex;gap:2px}
-.icon{background:none;border:0;color:var(--muted);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:15px;display:grid;place-items:center}
+.icon{background:none;border:0;color:var(--muted);width:28px;height:28px;border-radius:0;cursor:pointer;font-size:15px;display:grid;place-items:center}
 .icon:hover:not(:disabled){background:var(--line);color:var(--text)}
 .icon:disabled{opacity:.3;cursor:default}
 .g-blurb{grid-column:1/2;position:relative}
@@ -47,8 +53,8 @@ textarea{resize:none;height:62px;line-height:1.35}
 .g-score{grid-column:2/3;display:flex;flex-direction:column;align-items:center;gap:3px}
 .g-score label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
 .fit{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--muted)}
-.fit .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden;position:relative}
-.fit .bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:4px}
+.fit .bar{flex:1;height:4px;background:var(--line);border-radius:0;overflow:hidden;position:relative}
+.fit .bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:0}
 .fit .bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--panel2)}
 .fit.near .bar i{background:var(--warn)}
 .fit.over{color:var(--red);font-weight:700}
@@ -56,29 +62,43 @@ textarea{resize:none;height:62px;line-height:1.35}
 @keyframes hit{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.fit.full-hit{animation:none}}
 .fit.over .bar i{background:var(--red)}
-.add{border:1.5px dashed var(--line);background:none;border-radius:12px;padding:12px;color:var(--muted);cursor:pointer;font-weight:700;text-transform:uppercase}
+.add{border:1.5px dashed var(--line);background:none;border-radius:0;padding:12px;color:var(--muted);cursor:pointer;font-weight:700;text-transform:uppercase}
 .add:hover:not(:disabled){border-color:var(--red);color:var(--text)}
 .add:disabled{opacity:.4;cursor:default}
-.ed-foot{border-top:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+.ed-foot{border-top:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel)}
+.ed-foot #dl{margin-left:auto}
+.narrow-only{display:none}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:0;overflow:hidden}
 .seg button{background:none;border:0;padding:8px 12px;cursor:pointer;color:var(--muted);font-weight:700}
 .seg button.on{background:var(--line);color:var(--text)}
-.btn{background:var(--red);border:0;border-radius:9px;padding:10px 18px;font-weight:700;text-transform:uppercase;cursor:pointer;font-size:16px}
+.btn{background:var(--red);border:0;border-radius:0;padding:10px 18px;font-weight:700;text-transform:uppercase;cursor:pointer;font-size:16px}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:none;border:1.5px solid var(--line);font-weight:700;color:var(--muted);font-size:14px;padding:8px 12px}
 .btn.ghost:hover{color:var(--text);border-color:var(--muted)}
 .spacer{flex:1}
 .status{font-size:13px;color:var(--muted);width:100%}
+.status:empty{display:none}
 .status.err{color:var(--red)}
 .preview{padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100vh;overflow:auto}
 .pv-meta{font-size:13px;color:var(--muted);text-transform:uppercase;font-weight:700}
-#cv{letter-spacing:0;max-width:100%;max-height:calc(100vh - 80px);height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:4px;background:#222}
+#cv{letter-spacing:0;max-width:100%;max-height:calc(100vh - 80px);height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:0;background:#222}
 #saveov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px;z-index:10}
 #saveov[hidden]{display:none}
-.sv-box{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:min(96vw,1100px);max-height:94vh}
+.sv-box{background:var(--panel);border:1.5px solid var(--line);border-radius:0;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:min(96vw,1100px);max-height:94vh}
 .sv-box p{margin:0;text-align:center;color:var(--muted)}.sv-box b{color:var(--text)}
-.sv-box img{max-width:100%;max-height:70vh;min-height:0;border-radius:4px}
-@media (max-width:900px){.app{grid-template-columns:1fr}.editor{max-height:none;border-right:0}.preview{max-height:none;order:-1}#cv{max-height:none}}
+.sv-box img{max-width:100%;max-height:70vh;min-height:0;border-radius:0}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}.editor{max-height:none;border-right:0}.preview{max-height:none;order:-1;scroll-margin-top:0}#cv{max-height:none}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .ed-foot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+  .ed-foot .status{grid-column:1/-1}
+  .ed-foot .btn{padding:11px 6px;font-size:13px;min-height:44px}
+  .ed-foot #dl{margin-left:0}
+  .narrow-only{display:block}
+  .g-top{flex-wrap:wrap}
+  .g-tools{margin-left:auto}
+  .g-teams{order:3;flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -89,20 +109,19 @@ textarea{resize:none;height:62px;line-height:1.35}
       <p>Add tonight's games in any order. 8 or fewer uses the portrait layout; 9 or more switches to landscape automatically.</p>
       <div class="auto">
         <input type="date" id="night" aria-label="Night to autofill">
-        <button class="btn ghost" id="autofill">Autofill games</button>
+        <button class="btn" id="autofill">Autofill games</button>
       </div>
       <div class="auto-note" id="autonote"></div>
     </div>
     <div class="games" id="games"></div>
     <div class="ed-foot">
-      <button class="btn ghost" id="clear">Clear slate</button>
-      <span class="spacer"></span>
-      <button class="btn" id="dl">Download PNG</button>
       <div class="status" id="status"></div>
+      <button class="btn ghost" id="clear">Clear slate</button>
+      <button class="btn ghost narrow-only" id="jump">Jump to preview</button>
+      <button class="btn" id="dl">Download PNG</button>
     </div>
   </section>
-  <section class="preview">
-    <div class="pv-meta" id="meta"></div>
+  <section class="preview" id="pv">
     <canvas id="cv"></canvas>
   </section>
 </div>
@@ -323,9 +342,9 @@ function buildEditor() {
       <div class="g-top">
         <div class="g-num">${i + 1}</div>
         <div class="g-teams">
-          <select data-k="a">${teamOptions}</select>
+          <div class="pick"><span class="logo" data-logo="a"></span><select data-k="a" aria-label="Team">${teamOptions}</select></div>
           <button class="vs" title="Swap teams" data-act="swap">VS ⇄</button>
-          <select data-k="b">${teamOptions}</select>
+          <div class="pick"><span class="logo" data-logo="b"></span><select data-k="b" aria-label="Team">${teamOptions}</select></div>
         </div>
         <div class="g-tools">
           <button class="icon" data-act="up" title="Move up" ${i === 0 ? "disabled" : ""}>↑</button>
@@ -340,6 +359,7 @@ function buildEditor() {
       <div class="g-score"><label>Score</label><input type="number" min="0" max="100" data-k="score" value="${esc(g.score)}"></div>`;
     el.querySelector('[data-k="a"]').value = g.a;
     el.querySelector('[data-k="b"]').value = g.b;
+    showLogos(el, g);
     gamesEl.appendChild(el);
     updateFit(el, g);
   });
@@ -363,6 +383,12 @@ function clampText(oldV, newV) {
 // For the typing limit, a trailing space counts as the start of another word.
 const overForTyping = v => fitInfo(/\s$/.test(v) ? v + "x" : v).over;
 function pulse(el) { const f = el.querySelector(".fit"); f.classList.remove("full-hit"); void f.offsetWidth; f.classList.add("full-hit"); }
+function showLogos(el, g) {
+  for (const k of ["a", "b"]) {
+    const slot = el.querySelector(`[data-logo="${k}"]`), key = g[k];
+    slot.innerHTML = key && ASSETS.logos[key] ? `<img alt="" src="${ASSETS.logos[key]}">` : "";
+  }
+}
 function updateFit(el, g) {
   const f = fitInfo(g.text), fit = el.querySelector(".fit");
   fit.classList.toggle("over", f.over);
@@ -379,7 +405,6 @@ function redraw() {
   raf = requestAnimationFrame(() => {
     const L = render(cv, state.games, 2);
     const s = 2;
-    $("#meta").textContent = `${state.games.length} game${state.games.length === 1 ? "" : "s"} · ${L === LAYOUTS.landscape ? "Landscape" : "Portrait"} · exports at ${Math.round(L.W * s)}×${Math.round(L.H * s)}`;
     const over = state.games.filter(g => fitInfo(g.text).over).length;
     const st = $("#status");
     st.className = "status" + (over || !fontOK ? " err" : "");
@@ -408,6 +433,7 @@ gamesEl.addEventListener("input", e => {
   }
   g[k] = v;
   if (k === "text") updateFit(el, g);
+  if (k === "a" || k === "b") showLogos(el, g);
   commit(false);
 });
 gamesEl.addEventListener("change", e => {
@@ -423,6 +449,7 @@ gamesEl.addEventListener("click", e => {
   if (act === "del") G.splice(i, 1);
   commit(true);
 });
+$("#jump").onclick = () => $("#pv").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 let clearArmed = 0;
 $("#clear").onclick = () => {
   const b = $("#clear");
@@ -470,7 +497,7 @@ const nightEl = $("#night"), noteEl = $("#autonote");
 nightEl.value = todayET();
 
 const fmtDay = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-const baseNote = () => SCHEDULE.updated ? `NBA schedule last updated ${fmtDay(SCHEDULE.updated)}.` : "";
+const baseNote = () => "Double check auto-filled games, if inaccurate feel free to clear slate and add manually!";
 noteEl.textContent = baseNote();
 const showAuto = () => { document.querySelector(".auto").hidden = !Object.keys(SCHEDULE.days).length; noteEl.textContent = baseNote(); };
 showAuto();
@@ -494,7 +521,7 @@ $("#autofill").onclick = () => {
   clearTimeout(autoArmed); autoArmed = 0; btn.textContent = "Autofill games";
   state.games = list.slice(0, MAX_GAMES).map(([away, home]) => ({ a: away, b: home, score: "", text: "" }));
   commit(true);
-  noteEl.textContent = `Filled ${state.games.length} game${state.games.length === 1 ? "" : "s"} for ${fmtDay(day)}, in tip-off order. ` + baseNote();
+  noteEl.textContent = baseNote();
 };
 
 /* ---------- Brand font (Adobe Fonts web project) ---------- */
