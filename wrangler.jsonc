@@ -1,0 +1,6 @@
+// Only used if you host on Cloudflare: serves the docs/ folder as a static site.
+{
+  "name": "league-pass-slate",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" }
+}
