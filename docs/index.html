@@ -408,7 +408,7 @@ function redraw() {
     const over = state.games.filter(g => fitInfo(g.text).over).length;
     const st = $("#status");
     st.className = "status" + (over || !fontOK ? " err" : "");
-    st.textContent = !fontOK ? "The Obviously font hasn't loaded, so the image won't match the template. Check your connection and reload."
+    st.textContent = !fontOK ? "The intended font hasn't loaded, so the image won't match the template. Check your connection and reload."
       : over ? `${over} blurb${over > 1 ? "s are" : " is"} too long and will spill past the box.` : "";
   });
 }
